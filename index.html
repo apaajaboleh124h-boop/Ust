@@ -6,11 +6,11 @@
 <img src="logo.png" width="150" alt="logo UST"><br><br>
 <button onclick="tambah()" style="font-size:20px">Tambah Token</button>
 <script>
-const alamat = "0xE1e59B69Dea2dd0a77c0F45288143F679966a639";
+const alamat = "0xC003AC0f2691E8C8B3712bf24b73FCa2aE1d7314";
 async function tambah() {
   try {
     const kode = await ethereum.request({ method: "eth_getCode", params: [alamat, "latest"] });
-    if (kode === "0x") return alert("Kontrak tidak ada di jaringan ini. Ganti jaringan di MetaMask.");
+    if (kode === "0x") return alert("ERC20");
     await ethereum.request({ method: "wallet_watchAsset", params: { type: "ERC20", options: {
       address: alamat, symbol: "USDT", decimals: 18,
       image: new URL("logo.png", location.href).href
